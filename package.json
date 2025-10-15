@@ -8,7 +8,13 @@
     "ios": "react-native run-ios",
     "start": "react-native start",
     "test": "jest",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "compile": "hardhat compile",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:mumbai": "hardhat run scripts/deploy.js --network mumbai",
+    "deploy:polygon": "hardhat run scripts/deploy.js --network polygon",
+    "node": "hardhat node",
+    "test:contracts": "hardhat test"
   },
   "dependencies": {
     "react": "18.2.0",
@@ -23,7 +29,21 @@
     "react-native-safe-area-context": "^4.7.4",
     "react-native-vector-icons": "^10.0.2",
     "react-native-push-notification": "^8.1.1",
-    "react-native-permissions": "^3.10.1"
+    "react-native-permissions": "^3.10.1",
+    "@aws-sdk/client-bedrock-runtime": "^3.450.0",
+    "@aws-sdk/credential-providers": "^3.450.0",
+    "react-native-document-picker": "^9.1.1",
+    "react-native-fs": "^2.20.0",
+    "react-native-image-picker": "^7.0.3",
+    "react-native-keychain": "^8.1.3",
+    "jsonwebtoken": "^9.0.2",
+    "did-jwt": "^7.4.7",
+    "did-resolver": "^4.1.0",
+    "ethr-did-resolver": "^10.1.5",
+    "web3": "^4.2.2",
+    "react-native-crypto": "^2.2.0",
+    "react-native-randombytes": "^3.6.1",
+    "buffer": "^6.0.3"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
@@ -40,7 +60,10 @@
     "metro-react-native-babel-preset": "0.76.8",
     "prettier": "^2.4.1",
     "react-test-renderer": "18.2.0",
-    "typescript": "4.8.4"
+    "typescript": "4.8.4",
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0",
+    "dotenv": "^16.3.1"
   },
   "jest": {
     "preset": "react-native"

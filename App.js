@@ -8,6 +8,7 @@ import MapaScreen from './src/screens/MapaScreen';
 import EducacionScreen from './src/screens/EducacionScreen';
 import RecordatoriosScreen from './src/screens/RecordatoriosScreen';
 import ChatbotScreen from './src/screens/ChatbotScreen';
+import VaccinationTrackingScreen from './src/screens/VaccinationTrackingScreen';
 import {colors} from './src/utils/colors';
 
 const Tab = createBottomTabNavigator();
@@ -32,6 +33,9 @@ const App = () => {
                 break;
               case 'Chatbot':
                 iconName = 'chat';
+                break;
+              case 'Trazabilidad':
+                iconName = 'verified-user';
                 break;
             }
             return <Icon name={iconName} size={size} color={color} />;
@@ -62,6 +66,11 @@ const App = () => {
           name="Chatbot" 
           component={ChatbotScreen}
           options={{title: 'Consultas'}}
+        />
+        <Tab.Screen 
+          name="Trazabilidad" 
+          component={VaccinationTrackingScreen}
+          options={{title: 'Mis Vacunas'}}
         />
       </Tab.Navigator>
     </NavigationContainer>
