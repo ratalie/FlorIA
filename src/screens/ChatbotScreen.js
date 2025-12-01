@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
+  SafeAreaView,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {colors} from '../utils/colors';
@@ -145,14 +146,28 @@ const ChatbotScreen = () => {
   );
 
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-      
-      <ScrollView
-        ref={scrollViewRef}
-        style={styles.mensajesContainer}
-        contentContainerStyle={styles.mensajesContent}>
+    <SafeAreaView style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <View style={styles.headerContent}>
+          <View style={styles.botAvatar}>
+            <Icon name="smart-toy" size={24} color={colors.white} />
+          </View>
+          <View style={styles.headerText}>
+            <Text style={styles.headerTitle}>Asistente FlorIA</Text>
+            <Text style={styles.headerSubtitle}>Consultas sobre HPV</Text>
+          </View>
+        </View>
+      </View>
+
+      <KeyboardAvoidingView
+        style={styles.chatContainer}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        
+        <ScrollView
+          ref={scrollViewRef}
+          style={styles.mensajesContainer}
+          contentContainerStyle={styles.mensajesContent}>
         
         {mensajes.map(renderMensaje)}
         
@@ -170,50 +185,52 @@ const ChatbotScreen = () => {
             </View>
           </View>
         )}
-      </ScrollView>
+        </ScrollView>
 
-      {mensajes.length === 1 && (
-        <View style={styles.preguntasSugeridasContainer}>
-          <Text style={styles.preguntasSugeridasTitulo}>
-            Preguntas frecuentes:
-          </Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            {preguntasSugeridas.map((pregunta, index) => (
-              <TouchableOpacity
-                key={index}
-                style={styles.preguntaSugerida}
-                onPress={() => enviarPreguntaSugerida(pregunta)}>
-                <Text style={styles.preguntaSugeridaTexto}>{pregunta}</Text>
-              </TouchableOpacity>
-            ))}
-          </ScrollView>
-        </View>
-      )}
+        {mensajes.length === 1 && (
+          <View style={styles.preguntasSugeridasContainer}>
+            <Text style={styles.preguntasSugeridasTitulo}>
+              Preguntas frecuentes:
+            </Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+              {preguntasSugeridas.map((pregunta, index) => (
+                <TouchableOpacity
+                  key={index}
+                  style={styles.preguntaSugerida}
+                  onPress={() => enviarPreguntaSugerida(pregunta)}>
+                  <Text style={styles.preguntaSugeridaTexto}>{pregunta}</Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+          </View>
+        )}
 
-      <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.textInput}
-          placeholder="Escribe tu pregunta sobre HPV..."
-          value={inputTexto}
-          onChangeText={setInputTexto}
-          multiline
-          maxLength={500}
-        />
-        <TouchableOpacity
-          style={[
-            styles.botonEnviar,
-            !inputTexto.trim() && styles.botonEnviarDeshabilitado,
-          ]}
-          onPress={enviarMensaje}
-          disabled={!inputTexto.trim()}>
-          <Icon
-            name="send"
-            size={20}
-            color={inputTexto.trim() ? colors.white : colors.gray}
+        <View style={styles.inputContainer}>
+          <TextInput
+            style={styles.textInput}
+            placeholder="Escribe tu pregunta sobre HPV..."
+            placeholderTextColor={colors.gray}
+            value={inputTexto}
+            onChangeText={setInputTexto}
+            multiline
+            maxLength={500}
           />
-        </TouchableOpacity>
-      </View>
-    </KeyboardAvoidingView>
+          <TouchableOpacity
+            style={[
+              styles.botonEnviar,
+              !inputTexto.trim() && styles.botonEnviarDeshabilitado,
+            ]}
+            onPress={enviarMensaje}
+            disabled={!inputTexto.trim()}>
+            <Icon
+              name="send"
+              size={20}
+              color={inputTexto.trim() ? colors.white : colors.gray}
+            />
+          </TouchableOpacity>
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 };
 
@@ -221,6 +238,47 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
+  },
+  header: {
+    backgroundColor: colors.white,
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    borderBottomLeftRadius: 25,
+    borderBottomRightRadius: 25,
+    elevation: 8,
+    shadowColor: colors.shadow,
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+  },
+  headerContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  botAvatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 16,
+  },
+  headerText: {
+    flex: 1,
+  },
+  headerTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: colors.text,
+  },
+  headerSubtitle: {
+    fontSize: 14,
+    color: colors.textLight,
+    marginTop: 2,
+  },
+  chatContainer: {
+    flex: 1,
   },
   mensajesContainer: {
     flex: 1,
@@ -257,6 +315,11 @@ const styles = StyleSheet.create({
   burbujaBot: {
     backgroundColor: colors.white,
     borderBottomLeftRadius: 4,
+    elevation: 2,
+    shadowColor: colors.shadow,
+    shadowOffset: {width: 0, height: 1},
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
   },
   burbujaUsuario: {
     backgroundColor: colors.primary,

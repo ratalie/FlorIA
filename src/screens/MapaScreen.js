@@ -6,6 +6,8 @@ import {
   Text,
   TouchableOpacity,
   Linking,
+  SafeAreaView,
+  TextInput,
 } from 'react-native';
 import MapView, {Marker, Callout} from 'react-native-maps';
 import Geolocation from 'react-native-geolocation-service';
@@ -15,6 +17,7 @@ import {colors} from '../utils/colors';
 
 const MapaScreen = () => {
   const [ubicacionUsuario, setUbicacionUsuario] = useState(null);
+  const [searchText, setSearchText] = useState('');
   const [region, setRegion] = useState({
     latitude: -34.6037,
     longitude: -58.3816,
@@ -58,7 +61,31 @@ const MapaScreen = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <View style={styles.headerTop}>
+          <Text style={styles.headerTitle}>FlorIA</Text>
+          <TouchableOpacity style={styles.profileButton}>
+            <Icon name="person" size={24} color={colors.primary} />
+          </TouchableOpacity>
+        </View>
+        <Text style={styles.headerSubtitle}>Encuentra centros de vacunación HPV</Text>
+        
+        {/* Search Bar */}
+        <View style={styles.searchContainer}>
+          <Icon name="search" size={20} color={colors.gray} style={styles.searchIcon} />
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Buscar centros cercanos..."
+            placeholderTextColor={colors.gray}
+            value={searchText}
+            onChangeText={setSearchText}
+          />
+        </View>
+      </View>
+
+      {/* Map */}
       <MapView style={styles.mapa} region={region} showsUserLocation={true}>
         {ubicacionUsuario && (
           <Marker
@@ -113,56 +140,118 @@ const MapaScreen = () => {
         ))}
       </MapView>
 
+      {/* Floating Action Buttons */}
       <TouchableOpacity
         style={styles.botonUbicacion}
         onPress={obtenerUbicacion}>
         <Icon name="my-location" size={24} color={colors.primary} />
       </TouchableOpacity>
-    </View>
+
+      <TouchableOpacity style={styles.botonFiltros}>
+        <Icon name="tune" size={24} color={colors.white} />
+      </TouchableOpacity>
+    </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: colors.background,
+  },
+  header: {
+    backgroundColor: colors.white,
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 20,
+    borderBottomLeftRadius: 25,
+    borderBottomRightRadius: 25,
+    elevation: 8,
+    shadowColor: colors.shadow,
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+  },
+  headerTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  headerTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: colors.primary,
+  },
+  headerSubtitle: {
+    fontSize: 16,
+    color: colors.textLight,
+    marginBottom: 16,
+  },
+  profileButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.lightGray,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.lightGray,
+    borderRadius: 15,
+    paddingHorizontal: 15,
+    height: 50,
+  },
+  searchIcon: {
+    marginRight: 10,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 16,
+    color: colors.text,
   },
   mapa: {
     flex: 1,
+    marginTop: -15,
   },
   callout: {
     width: 280,
+    borderRadius: 15,
   },
   calloutContainer: {
-    padding: 10,
+    padding: 15,
   },
   calloutTitulo: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
     color: colors.text,
-    marginBottom: 5,
+    marginBottom: 8,
   },
   calloutDireccion: {
     fontSize: 14,
     color: colors.textLight,
-    marginBottom: 5,
+    marginBottom: 6,
   },
   calloutHorarios: {
-    fontSize: 12,
+    fontSize: 13,
     color: colors.textLight,
-    marginBottom: 10,
+    marginBottom: 12,
   },
   vacunasContainer: {
-    marginBottom: 10,
+    marginBottom: 15,
   },
   vacunasLabel: {
-    fontSize: 12,
-    fontWeight: 'bold',
+    fontSize: 13,
+    fontWeight: '600',
     color: colors.text,
-    marginBottom: 3,
+    marginBottom: 5,
   },
   vacunaTipo: {
-    fontSize: 11,
+    fontSize: 12,
     color: colors.textLight,
+    marginBottom: 2,
   },
   botonesContainer: {
     flexDirection: 'row',
@@ -171,9 +260,9 @@ const styles = StyleSheet.create({
   boton: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 15,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 20,
     flex: 0.48,
     justifyContent: 'center',
   },
@@ -185,22 +274,41 @@ const styles = StyleSheet.create({
   },
   botonTexto: {
     color: colors.white,
-    fontSize: 12,
-    fontWeight: 'bold',
-    marginLeft: 4,
+    fontSize: 13,
+    fontWeight: '600',
+    marginLeft: 6,
   },
   botonUbicacion: {
     position: 'absolute',
-    bottom: 20,
+    bottom: 100,
     right: 20,
     backgroundColor: colors.white,
-    padding: 12,
-    borderRadius: 25,
-    elevation: 5,
-    shadowColor: colors.black,
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 8,
+    shadowColor: colors.shadow,
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
+  },
+  botonFiltros: {
+    position: 'absolute',
+    bottom: 170,
+    right: 20,
+    backgroundColor: colors.primary,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 6,
+    shadowColor: colors.shadow,
+    shadowOffset: {width: 0, height: 3},
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
   },
 });
 

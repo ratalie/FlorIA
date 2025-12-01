@@ -7,11 +7,14 @@ import {
   TouchableOpacity,
   Alert,
   ActivityIndicator,
-  Modal
+  SafeAreaView,
+  Dimensions,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {colors} from '../utils/colors';
-import VaccineTraceabilityService from '../services/VaccineTraceabilityService';
+// import VaccineTraceabilityService from '../services/VaccineTraceabilityService';
+
+const {width} = Dimensions.get('window');
 
 const VaccinationTrackingScreen = () => {
   const [loading, setLoading] = useState(false);
@@ -28,25 +31,37 @@ const VaccinationTrackingScreen = () => {
   const initializeService = async () => {
     setLoading(true);
     try {
-      const result = await VaccineTraceabilityService.initialize();
-      if (result.success) {
+      // Mock initialization for demo
+      setTimeout(() => {
         setInitialized(true);
-        setUserDID(result.userDID);
-        await loadVaccinationHistory();
-        await loadRecommendations();
-      } else {
-        Alert.alert('Error', 'No se pudo inicializar el servicio de trazabilidad');
-      }
+        setUserDID('did:ethr:0x1234...abcd');
+        loadVaccinationHistory();
+        loadRecommendations();
+        setLoading(false);
+      }, 1000);
     } catch (error) {
       Alert.alert('Error', 'Error al inicializar: ' + error.message);
-    } finally {
       setLoading(false);
     }
   };
 
   const loadVaccinationHistory = async () => {
     try {
-      const history = await VaccineTraceabilityService.getVaccinationHistory('user_123');
+      // Mock data for demo
+      const history = {
+        vaccines: [
+          {
+            id: '1',
+            vaccine: 'HPV Gardasil 9',
+            date: '2024-01-15',
+            dose: 1,
+            provider: 'Hospital General',
+            hash: '0x1234567890abcdef',
+            verified: true,
+            blockNumber: 12345
+          }
+        ]
+      };
       setVaccinationHistory(history);
     } catch (error) {
       console.error('Error loading history:', error);
@@ -221,15 +236,27 @@ const VaccinationTrackingScreen = () => {
   }
 
   return (
-    <ScrollView style={styles.container}>
-      {/* Header con DID del usuario */}
+    <SafeAreaView style={styles.container}>
+      {/* Header */}
       <View style={styles.header}>
-        <Icon name="verified-user" size={40} color={colors.primary} />
-        <Text style={styles.headerTitle}>Trazabilidad de Vacunas</Text>
-        {userDID && (
-          <Text style={styles.didText}>DID: {userDID.substring(0, 20)}...</Text>
-        )}
+        <View style={styles.profileSection}>
+          <View style={styles.avatarContainer}>
+            <Icon name="person" size={32} color={colors.white} />
+          </View>
+          <View style={styles.profileInfo}>
+            <Text style={styles.userName}>María González</Text>
+            <Text style={styles.userAge}>16 años • Femenino</Text>
+            {userDID && (
+              <Text style={styles.didText}>ID: {userDID.substring(0, 20)}...</Text>
+            )}
+          </View>
+        </View>
+        <TouchableOpacity style={styles.settingsButton}>
+          <Icon name="settings" size={24} color={colors.primary} />
+        </TouchableOpacity>
       </View>
+
+      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
 
       {/* Recomendaciones Personalizadas */}
       <View style={styles.section}>
@@ -302,7 +329,8 @@ const VaccinationTrackingScreen = () => {
           </>
         )}
       </TouchableOpacity>
-    </ScrollView>
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 
@@ -324,27 +352,74 @@ const styles = StyleSheet.create({
   },
   header: {
     backgroundColor: colors.white,
-    padding: 20,
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    flexDirection: 'row',
     alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: colors.lightGray,
+    justifyContent: 'space-between',
+    borderBottomLeftRadius: 25,
+    borderBottomRightRadius: 25,
+    elevation: 8,
+    shadowColor: colors.shadow,
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
   },
-  headerTitle: {
+  profileSection: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  avatarContainer: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 16,
+  },
+  profileInfo: {
+    flex: 1,
+  },
+  userName: {
     fontSize: 20,
     fontWeight: 'bold',
     color: colors.text,
-    marginTop: 10,
+  },
+  userAge: {
+    fontSize: 14,
+    color: colors.textLight,
+    marginTop: 2,
   },
   didText: {
-    fontSize: 12,
+    fontSize: 11,
     color: colors.gray,
-    marginTop: 5,
+    marginTop: 4,
+    fontFamily: 'monospace',
+  },
+  settingsButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.lightGray,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  content: {
+    flex: 1,
+    marginTop: -15,
   },
   section: {
     backgroundColor: colors.white,
-    margin: 10,
-    padding: 15,
-    borderRadius: 10,
+    margin: 16,
+    padding: 20,
+    borderRadius: 16,
+    elevation: 4,
+    shadowColor: colors.shadow,
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
   },
   sectionTitle: {
     fontSize: 18,
@@ -354,9 +429,11 @@ const styles = StyleSheet.create({
   },
   recommendationCard: {
     backgroundColor: colors.lightGray,
-    padding: 15,
-    borderRadius: 8,
-    marginBottom: 10,
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+    borderLeftWidth: 4,
+    borderLeftColor: colors.primary,
   },
   recommendationHeader: {
     flexDirection: 'row',
@@ -393,9 +470,11 @@ const styles = StyleSheet.create({
   },
   vaccineCard: {
     backgroundColor: colors.lightGray,
-    padding: 15,
-    borderRadius: 8,
-    marginBottom: 10,
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+    borderLeftWidth: 4,
+    borderLeftColor: colors.success,
   },
   vaccineHeader: {
     flexDirection: 'row',
@@ -432,11 +511,16 @@ const styles = StyleSheet.create({
   uploadButton: {
     backgroundColor: colors.primary,
     margin: 20,
-    padding: 15,
-    borderRadius: 10,
+    padding: 18,
+    borderRadius: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    elevation: 6,
+    shadowColor: colors.shadow,
+    shadowOffset: {width: 0, height: 3},
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
   },
   uploadButtonText: {
     color: colors.white,
