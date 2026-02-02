@@ -194,17 +194,27 @@ Chain ID: 80001
 
 ### 1. Recomendación Personalizada
 ```mermaid
-Usuario → Bedrock IA → Análisis de perfil → Recomendaciones personalizadas
+graph LR
+    A[Usuario] --> B[Bedrock IA]
+    B --> C[Análisis de perfil]
+    C --> D[Recomendaciones personalizadas]
 ```
 
 ### 2. Registro de Vacunación
 ```mermaid
-Certificado médico → Hash criptográfico → Blockchain → Credencial W3C → DID
+graph LR
+    A[Certificado médico] --> B[Hash criptográfico]
+    B --> C[Blockchain]
+    C --> D[Credencial W3C]
+    D --> E[DID]
 ```
 
 ### 3. Verificación
 ```mermaid
-Credencial → JWT verificación → Blockchain lookup → Estado verificado
+graph LR
+    A[Credencial] --> B[JWT verificación]
+    B --> C[Blockchain lookup]
+    C --> D[Estado verificado]
 ```
 
 ## 🤖 Integración con Amazon Bedrock
